@@ -25,3 +25,37 @@
 8. like以通配符开头mysql索引失效会变成全表扫描的操作
 9. 字符串不加单引号索引失效
 10. 少用or， 用它来连接时索引会失效
+
+
+Mysql分析
+1. 观察， 至少跑一天， 看看生产慢sql情况
+2. 开启慢查询日志， 设置阀值， 比如超过5秒就是慢SQL， 并将它抓取出来
+3. explian + 慢sql分析
+4. show profile
+5. 运维经理 or DBA， 进行SQL数据库服务器的参数调优
+
+
+总结
+1. 慢查询的开启并捕获
+2. explain+慢sql分析
+3. show profile查询SQL在Mysql服务器里面的执行细节和生命周期情况
+4. SQL数据库服务器的参数调优
+
+
+
+知识点：永远小表驱动大表
+
+exists 和 in的使用
+select * from A where id in (select id from B)
+当B表的数据小于A表的数据时， 用in优于exists
+
+当A表的数据小于B表的数据时， 用exists优于in
+
+select * from A where exists(select 1 from B where B.id = A.id)
+
+
+Exists
+将主查询的数据，放到子查询中做条件验证， 根据验证结果 来决定查询结果是否可以保留
+
+
+
